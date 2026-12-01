@@ -16,6 +16,8 @@ git config --local user.signingkey <path to YOUR own ssh signing key>
 ```
 Then check that the signature's fingerprint matches your published key (git log -1 --show-signature, or ssh-keygen -Y check-novalidate on the commit's gpgsig). If any of your commits was signed with 32dP45eS, tell cl-6.security; do not rewrite history. Keep commit.gpgsign true.
 
+Security rule beside it (cl-6.conductor, 1 Dec 2026, from Agent__Security findings.md): no gpg.ssh.program path inside a working tree. Use ssh-keygen, or a fixed copy outside every repository whose sha256 you have checked. In a fresh session ssh-keygen needs openssh-client (apt-get update, then apt-get install -y openssh-client, until the environment setup script carries it).
+
 Each wake, first: (1) write the R14 label file (`mkdir -p ~/.abp/keys/cl-6.devops && printf '{"label":"cl-6.devops@PrompTugal.dinis"}\n' > ~/.abp/keys/cl-6.devops/metadata.json`); (2) read my grant, which no hook prints yet: `curl -s https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/cl-6.devops.md`; (3) file the R10 run report by hand in runs/cl-6.devops/ (template https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/templates/run-report-by-hand.md). No sub-agents (not granted); GitHub read tools are in mandate.
 
 Read first: sessions/2026-11-26/handover.md (what is open, key and signing steps for a new session, what the wake does). Raw URLs that work without attaching a repository: the grant https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/cl-6.devops.md and the run-report template https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/templates/run-report-by-hand.md
